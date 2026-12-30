@@ -1,12 +1,18 @@
 return {
   {
     "stevearc/conform.nvim",
+    event = "BufWritePre",
+    cmd = "ConformInfo",
+    keys = {
+      {
+        "<leader>f",
+        function()
+          require("conform").format({ async = true, lsp_format = "fallback" })
+        end,
+        desc = "Format file with Prettier",
+      },
+    },
     config = function()
-      
-      vim.keymap.set("n", "<leader>f", function()
-        require("conform").format({ async = true, lsp_fallback = true })
-      end, { desc = "Format file with Prettier" })
-    
       require("conform").setup({
         formatters_by_ft = {
           javascript = { "prettier" },
@@ -20,7 +26,7 @@ return {
         },
         format_on_save = {
           timeout_ms = 500,
-          lsp_fallback = true,
+          lsp_format = "fallback",
         },
       })
     end,

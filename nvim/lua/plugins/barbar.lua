@@ -3,9 +3,11 @@ return {
   dependencies = {
     "nvim-tree/nvim-web-devicons",
   },
-  config = function()
+  init = function()
+    -- must be set before the plugin loads, otherwise it sets itself up twice
     vim.g.barbar_auto_setup = false
-    vim.g.barbar_plugin_persist = 1 -- Enable per-window buffer lists
+  end,
+  config = function()
 
     require("barbar").setup({
       animation = true,
@@ -19,7 +21,7 @@ return {
 
     -- Example keymaps (optional)
     local map = vim.api.nvim_set_keymap
-    opts = { noremap = true, silent = true }
+    local opts = { noremap = true, silent = true }
     map("n", "<A-,>", "<Cmd>BufferPrevious<CR>", opts)
     map("n", "<A-.>", "<Cmd>BufferNext<CR>", opts)
     map("n", "<A-<>", "<Cmd>BufferMovePrevious<CR>", opts)

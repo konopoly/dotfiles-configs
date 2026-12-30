@@ -1,9 +1,17 @@
 return {
   {
     "JoosepAlviste/nvim-ts-context-commentstring",
+    lazy = true, -- loaded by Comment.nvim
     init = function()
       vim.g.skip_ts_context_commentstring_module = true
     end,
+    opts = { enable_autocmd = false },
+  },
+  -- auto-close and rename HTML/JSX tags
+  {
+    "windwp/nvim-ts-autotag",
+    event = { "BufReadPre", "BufNewFile" },
+    opts = {},
   },
   {
     "nvim-treesitter/nvim-treesitter",
@@ -12,8 +20,6 @@ return {
     build = ":TSUpdate",
     dependencies = {
       { "nvim-treesitter/nvim-treesitter-textobjects", branch = "master" },
-      "windwp/nvim-ts-autotag",
-      "JoosepAlviste/nvim-ts-context-commentstring"
     },
     config = function()
       -- import nvim-treesitter plugin
@@ -26,10 +32,6 @@ return {
         },
         -- enable indentation
         indent = { enable = true },
-        -- enable autotagging (w/ nvim-ts-autotag plugin)
-        autotag = {
-          enable = true,
-        },
         -- ensure these language parsers are installed
         ensure_installed = {
           "json",
@@ -60,11 +62,6 @@ return {
             node_decremental = "<bs>",
           },
         },
-        -- enable nvim-ts-context-commentstring plugin for commenting tsx and jsx
-        context_commentstring = {
-          enable = true,
-          enable_autocmd = false,
-        },
       })
     end,
   },
@@ -72,6 +69,10 @@ return {
   -- Comment.nvim for commenting functionality
   {
     "numToStr/Comment.nvim",
+    keys = {
+      { "gc", mode = { "n", "x" }, desc = "Comment (line)" },
+      { "gb", mode = { "n", "x" }, desc = "Comment (block)" },
+    },
     dependencies = { "nvim-treesitter/nvim-treesitter", "JoosepAlviste/nvim-ts-context-commentstring" },
     config = function()
       require("Comment").setup({
